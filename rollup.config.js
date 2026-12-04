@@ -33,8 +33,9 @@ const createConfig = (configFile, format) => ({
   external: isExternal,
   input: configFile,
   output: {
-    exports: 'default',
     dir: OUTPUT_DIR,
+    entryFileNames: `[name].${format === 'cjs' ? 'cjs' : 'js'}`,
+    exports: 'default',
     format,
   },
   plugins: [
@@ -52,9 +53,7 @@ export default defineConfig([{
   },
   plugins: [
     json(),
-    nodeResolve({
-      preferBuiltins: true,
-    }),
+    nodeResolve(),
     typescript(commonTypeScriptOptions),
     terser(),
     copy({

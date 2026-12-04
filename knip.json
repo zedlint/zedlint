@@ -12,8 +12,5 @@
     "stylelint-scss",
     "ts-jest-mock-import-meta",
     "ts-node"
-  ],
-  "ignoreUnresolved": [
-    "./stylelint.config"
   ]
 }

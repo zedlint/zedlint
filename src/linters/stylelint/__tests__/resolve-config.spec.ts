@@ -6,7 +6,7 @@ import { resolveConfigFile } from '../resolve-config'
 
 describe('resolveConfigFile', () => {
 
-  const expectedDefaultConfigPath = expect.stringContaining('stylelint.config')
+  const expectedDefaultConfigPath = expect.stringMatching(/\/stylelint\.config\.cjs$/)
 
   it('returns `undefined` if custom config exists', async () => {
     expect.assertions(3)

@@ -1,6 +1,6 @@
 {
   "extends": [
-    "./lib/all-legacy"
+    "./lib/all-legacy.cjs"
   ],
   "parserOptions": {
     "ecmaVersion": "latest",

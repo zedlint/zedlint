@@ -15,6 +15,7 @@ const config: Config = {
       statements: 100,
     },
   },
+  extensionsToTreatAsEsm: ['.ts'],
   moduleNameMapper: {
     '^@Jest(.*)$': '<rootDir>/jest-config$1',
     '^@Linters(.*)$': '<rootDir>/src/linters$1',
