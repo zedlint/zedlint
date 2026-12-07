@@ -63,14 +63,14 @@ describe('lintFiles', () => {
   it('lints with the configFile returned by `resolveConfigFile`', async () => {
     expect.assertions(2)
 
-    mockResolveConfigFile.mockResolvedValueOnce('./stylelint.config')
+    mockResolveConfigFile.mockResolvedValueOnce('./stylelint.config.cjs')
 
     await lintFiles(commonLintOptions)
 
     expect(mockResolveConfigFile).toHaveBeenCalledOnceWith('index.css')
     expect(mockLint).toHaveBeenCalledOnceWith({
       ...commonStylelintOptions,
-      configFile: './stylelint.config',
+      configFile: './stylelint.config.cjs',
     })
   })
 
@@ -145,7 +145,7 @@ describe('lintFiles', () => {
     })
   })
 
-  test.each([
+  it.each([
     ['resolveConfigFile', mockResolveConfigFile],
     ['lint', mockLint],
   ])('exits the process when `%s` throws an error', async (_name, mock) => {

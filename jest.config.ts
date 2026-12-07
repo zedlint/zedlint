@@ -15,6 +15,7 @@ const config: Config = {
       statements: 100,
     },
   },
+  extensionsToTreatAsEsm: ['.ts'],
   moduleNameMapper: {
     '^@Jest(.*)$': '<rootDir>/jest-config$1',
     '^@Linters(.*)$': '<rootDir>/src/linters$1',
@@ -25,6 +26,7 @@ const config: Config = {
     '<rootDir>/jest-config/setup.ts',
   ],
   testEnvironment: 'node',
+  testMatch: ['**/*.spec.ts'],
   transform: {
     '^.+\\.(j|t)s$': ['ts-jest', {
       astTransformers: {

@@ -9,7 +9,7 @@
       "@Jest/*": ["./jest-config/*"],
       "@Linters/*": ["./src/linters/*"],
       "@Types/*": ["./src/types/*"],
-      "@Utils/*": ["./src/utils/*"],
+      "@Utils/*": ["./src/utils/*"]
     },
     "resolveJsonModule": true,
     "rootDir": "./",

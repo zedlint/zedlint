@@ -1,4 +1,4 @@
-import { createRequire } from 'node:module'
+import { fileURLToPath } from 'node:url'
 
 import stylelint from 'stylelint'
 
@@ -23,8 +23,7 @@ const resolveConfigFile = async (cssFilePath?: string): Promise<string | undefin
   }
 
   // Default config
-  const require = createRequire(import.meta.url)
-  const defaultConfigPath = require.resolve('./stylelint.config')
+  const defaultConfigPath = fileURLToPath(new URL('./stylelint.config.cjs', import.meta.url))
   colourLog.configDebug(`Using default ${Linter.Stylelint} config:`, defaultConfigPath)
   return defaultConfigPath
 }

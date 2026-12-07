@@ -16,6 +16,14 @@ const COPY_FILES = [
 
 const OUTPUT_DIR = 'lib'
 
+const commonTypeScriptOptions = {
+  exclude: [
+    'tests/**',
+    '**/__tests__/**',
+    '**/*.spec.*',
+  ],
+}
+
 const isExternal = id => [
   ...Object.keys(dependencies || {}),
   ...Object.keys(peerDependencies || {}),
@@ -25,13 +33,14 @@ const createConfig = (configFile, format) => ({
   external: isExternal,
   input: configFile,
   output: {
-    exports: 'default',
     dir: OUTPUT_DIR,
+    entryFileNames: `[name].${format === 'cjs' ? 'cjs' : 'js'}`,
+    exports: 'default',
     format,
   },
   plugins: [
     nodeResolve(),
-    typescript(),
+    typescript(commonTypeScriptOptions),
   ],
 })
 
@@ -44,10 +53,8 @@ export default defineConfig([{
   },
   plugins: [
     json(),
-    nodeResolve({
-      preferBuiltins: true,
-    }),
-    typescript(),
+    nodeResolve(),
+    typescript(commonTypeScriptOptions),
     terser(),
     copy({
       targets: COPY_FILES.map(file => ({
